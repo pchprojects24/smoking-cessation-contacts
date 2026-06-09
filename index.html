@@ -18,18 +18,25 @@
       --navy-light:       #133858;
       --crest-blue:       #1e6bd6;
       --crest-blue-light: #2b7de9;
+      --sky:              #38bdf8;
+      --teal:             #0d9488;
       --accent-gold:      #d4a843;
-      --bg:               #f0f2f5;
+      --bg:               #eef4fb;
+      --bg-2:             #f8fafd;
       --text:             #0f172a;
       --muted:            #475569;
       --card:             #ffffff;
-      --card-border:      #e2e5ea;
-      --resource-bg:      #fafbfc;
+      --card-border:      #dfe7f2;
+      --resource-bg:      #fbfdff;
       --nav-bg:           rgba(10,42,74,.96);
-      --note-bg:          linear-gradient(135deg, #eff6ff 0%, #e8f0fe 100%);
+      --note-bg:          linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
       --note-text:        #1e3a5f;
       --fallback-bg:      linear-gradient(135deg, #fef9ec 0%, #fef3c7 100%);
       --fallback-text:    #78350f;
+      --chip-teal-bg:     #ccfbf1;  --chip-teal-fg:   #0f766e;
+      --chip-blue-bg:     #dbeafe;  --chip-blue-fg:   #1d4ed8;
+      --chip-rose-bg:     #ffe4e6;  --chip-rose-fg:   #be123c;
+      --chip-violet-bg:   #ede9fe;  --chip-violet-fg: #6d28d9;
       --radius:           18px;
       --radius-sm:        12px;
       --shadow-sm:        0 2px 8px  rgba(10,42,74,.06);
@@ -42,6 +49,7 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg:            #0f172a;
+        --bg-2:          #0f172a;
         --text:          #e2e8f0;
         --muted:         #94a3b8;
         --card:          #1e293b;
@@ -52,6 +60,10 @@
         --note-text:     #93c5fd;
         --fallback-bg:   linear-gradient(135deg, #1c1508 0%, #2a1f08 100%);
         --fallback-text: #fcd34d;
+        --chip-teal-bg:   #134e4a;  --chip-teal-fg:   #5eead4;
+        --chip-blue-bg:   #1e3a8a;  --chip-blue-fg:   #93c5fd;
+        --chip-rose-bg:   #4c1d2e;  --chip-rose-fg:   #fda4af;
+        --chip-violet-bg: #312e5e;  --chip-violet-fg: #c4b5fd;
         --shadow-sm:     0 2px 8px  rgba(0,0,0,.3);
         --shadow-md:     0 8px 24px rgba(0,0,0,.4);
         --shadow-lg:     0 12px 36px rgba(0,0,0,.5);
@@ -66,7 +78,7 @@
     html { scroll-behavior: smooth; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 420px);
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       line-height: 1.6;
@@ -77,7 +89,7 @@
 
     /* ── Header ── */
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--crest-blue) 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--crest-blue) 62%, #3b8de8 100%);
       color: #fff;
       border-radius: 0 0 var(--radius) var(--radius);
       box-shadow: var(--shadow-lg);
@@ -91,7 +103,7 @@
       position: absolute;
       top: -40%; right: -8%;
       width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(255,255,255,.09) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(255,255,255,.12) 0%, transparent 65%);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -119,7 +131,7 @@
       position: absolute;
       bottom: -35%; left: -6%;
       width: 260px; height: 260px;
-      background: radial-gradient(circle, rgba(212,168,67,.14) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(212,168,67,.18) 0%, transparent 70%);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -142,7 +154,7 @@
       margin: 0; letter-spacing: .3px; line-height: 1.2;
     }
     .subtitle {
-      font-size: 1rem; opacity: .82;
+      font-size: 1rem; opacity: .85;
       margin: 0; font-weight: 400; letter-spacing: .15px;
     }
     .header-badge {
@@ -163,6 +175,54 @@
       -webkit-backdrop-filter: blur(6px);
       width: fit-content;
     }
+
+    /* Welcome message + quick actions */
+    .welcome {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.92);
+      max-width: 620px;
+      line-height: 1.55;
+    }
+    .quick-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.28);
+      color: #fff;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background var(--transition), transform .1s ease;
+    }
+    .quick-btn:hover  { background: rgba(255,255,255,.26); transform: translateY(-1px); }
+    .quick-btn:active { transform: translateY(0); }
+    .quick-btn:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+    .quick-btn.gold {
+      background: rgba(212,168,67,.92);
+      border-color: rgba(255,255,255,.25);
+      color: #1c1508;
+    }
+    .quick-btn.gold:hover { background: #e0b958; }
 
     /* ── Sticky Nav ── */
     .sticky-nav {
@@ -231,9 +291,24 @@
       letter-spacing: .3px;
       padding-bottom: 10px;
       border-bottom: 2px solid var(--accent-gold);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
-    .section h2 span[aria-hidden] { margin-right: 6px; }
+    /* Colourful icon chips for section headings */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .chip.teal   { background: var(--chip-teal-bg);   color: var(--chip-teal-fg); }
+    .chip.blue   { background: var(--chip-blue-bg);   color: var(--chip-blue-fg); }
+    .chip.rose   { background: var(--chip-rose-bg);   color: var(--chip-rose-fg); }
+    .chip.violet { background: var(--chip-violet-bg); color: var(--chip-violet-fg); }
     .desc {
       color: var(--muted);
       margin: 12px 0 14px;
@@ -248,13 +323,16 @@
     .resource {
       padding: 18px;
       border: 1px solid var(--card-border);
+      border-top: 3px solid var(--card-border);
       border-radius: var(--radius-sm);
       background: var(--resource-bg);
-      transition: border-color var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition), box-shadow var(--transition), transform .15s ease;
     }
     .resource:hover {
       border-color: var(--crest-blue);
+      border-top-color: var(--sky);
       box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
     }
     .resource h3 {
       margin: 0 0 6px;
@@ -280,17 +358,17 @@
       text-decoration: none;
       padding: 13px 18px;
       border-radius: var(--radius-sm);
-      background: var(--navy);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #fff;
       font-weight: 600;
       font-size: .92rem;
       letter-spacing: .2px;
       box-shadow: var(--shadow-sm);
-      transition: background var(--transition), box-shadow var(--transition), transform .1s ease;
+      transition: filter var(--transition), box-shadow var(--transition), transform .1s ease;
       cursor: pointer;
     }
     .btn:hover {
-      background: var(--navy-light);
+      filter: brightness(1.18);
       box-shadow: var(--shadow-md);
       transform: translateY(-1px);
     }
@@ -302,8 +380,9 @@
       outline: 3px solid var(--accent-gold);
       outline-offset: 2px;
     }
-    .btn.secondary { background: var(--crest-blue); }
-    .btn.secondary:hover { background: var(--crest-blue-light); }
+    .btn.secondary {
+      background: linear-gradient(135deg, var(--crest-blue) 0%, var(--crest-blue-light) 100%);
+    }
 
     /* ── Note Callout ── */
     .note {
@@ -394,13 +473,28 @@
           <span class="header-badge"><span aria-hidden="true">&#x2695;</span> Health Promotion</span>
         </div>
       </div>
+      <p class="welcome">
+        Thinking about quitting smoking or vaping? You're not alone &mdash; and you don't have to do it alone.
+        Every resource on this page is free and confidential. One step at a time. &#x1F331;
+      </p>
+      <div class="quick-actions">
+        <a class="quick-btn gold" href="tel:811">
+          <span aria-hidden="true">&#x260E;</span> Call 811 Quitline
+        </a>
+        <a class="quick-btn" href="sms:+19027007700?body=SMOKEFREE">
+          <span aria-hidden="true">&#x1F4AC;</span> Text SMOKEFREE
+        </a>
+        <a class="quick-btn" href="#pans">
+          <span aria-hidden="true">&#x1F4CD;</span> Find a Free Clinic
+        </a>
+      </div>
     </div>
   </header>
 
   <nav class="sticky-nav" aria-label="Section navigation">
     <div class="wrap">
       <span class="nav-label" aria-hidden="true">Jump to:</span>
-      <a class="nav-link" href="#on-base"><span aria-hidden="true">&#x2695;</span> On-Base</a>
+      <a class="nav-link" href="#on-base"><span aria-hidden="true">&#x2695;</span> On-Base &amp; CAF</a>
       <a class="nav-link" href="#provincial"><span aria-hidden="true">&#x2693;</span> Provincial</a>
       <a class="nav-link" href="#pans"><span aria-hidden="true">&#x271A;</span> PANS Clinics</a>
       <a class="nav-link" href="#contact"><span aria-hidden="true">&#x2709;</span> Contact</a>
@@ -410,42 +504,43 @@
   <main class="wrap">
 
     <section id="on-base" class="section">
-      <h2><span aria-hidden="true">&#x2695;</span> On-Base Pharmacy Support</h2>
-      <p class="desc">CAF members can access nicotine replacement therapy (NRT) directly through the base clinic pharmacy.</p>
-      <div class="resources">
+      <h2><span class="chip teal" aria-hidden="true">&#x2695;</span> On-Base &amp; CAF Support</h2>
+      <p class="desc">CAF members have dedicated supports, from nicotine replacement therapy (NRT) at the base clinic to the CAF's own quit program.</p>
+      <div class="resources multi">
         <div class="resource">
           <h3>Pharmacy Tobacco Replacement Therapy Program</h3>
           <p class="rdesc">Visit the pharmacy at the Stadacona base clinic for assistance with nicotine replacement therapy (NRT).</p>
+        </div>
+        <div class="resource">
+          <h3>Butt Out &mdash; CAF Tobacco Cessation Program</h3>
+          <p class="rdesc">A self-managed quit program developed by CAF Health Services: coping strategies, stress management, and ongoing motivational support, backed by Health Promotion staff.</p>
+          <div class="btns">
+            <a class="btn" href="https://cfmws.ca/support-services/health-wellness/health-promotion/for-individuals/butt-out" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x2197;</span> Visit Butt Out (CFMWS)
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="provincial" class="section">
-      <h2><span aria-hidden="true">&#x2693;</span> Provincial Programs</h2>
+      <h2><span class="chip blue" aria-hidden="true">&#x2693;</span> Provincial Programs</h2>
       <!-- .multi enables a 2-column grid at ≥700px -->
       <div class="resources multi">
 
         <div class="resource">
-          <h3>NSHA – Stop Smoking Program</h3>
-          <p class="rdesc">Offers group and individual counselling, virtual options, and access to quit aids.</p>
+          <h3>NSHA &mdash; Stop Smoking Program</h3>
+          <p class="rdesc">Group and individual counselling with trained Nicotine Addiction Treatment Specialists, virtual options, and funded quit aids.</p>
           <div class="btns">
             <a class="btn" href="https://mha.nshealth.ca/en/stop-smoking-program" target="_blank" rel="noopener">
               <span aria-hidden="true">&#x2197;</span> Visit NSHA Program
             </a>
-          </div>
-        </div>
-
-        <div class="resource">
-          <h3>Smoke-Free Nova Scotia</h3>
-          <p class="rdesc">Digital resources, counselling referrals, and self-help tools.</p>
-          <div class="btns">
-            <a class="btn" href="https://smokefreens.ca" target="_blank" rel="noopener">
-              <span aria-hidden="true">&#x2197;</span> Visit Smoke-Free Nova Scotia
+            <a class="btn secondary" href="tel:+18559221122">
+              <span aria-hidden="true">&#x260E;</span> Book Intake +1&nbsp;855-922-1122
             </a>
           </div>
         </div>
 
-        <!-- 3rd card (odd) → spans both columns on desktop -->
         <div class="resource">
           <h3>Tobacco Free Nova Scotia</h3>
           <p class="rdesc">Quitline, secure chat, SMS supports, quit packs, and multilingual resources.</p>
@@ -462,22 +557,45 @@
           </div>
         </div>
 
+        <div class="resource">
+          <h3>Lung Association of NS &amp; PEI</h3>
+          <p class="rdesc">Quit programs including free nicotine replacement therapy (gum and lozenges) mailed right to your door.</p>
+          <div class="btns">
+            <a class="btn" href="https://www.lungnspei.ca/help-me-quit" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x2197;</span> Visit Help Me Quit
+            </a>
+          </div>
+        </div>
+
+        <div class="resource">
+          <h3>Smoke-Free Nova Scotia</h3>
+          <p class="rdesc">Digital resources, counselling referrals, and self-help tools.</p>
+          <div class="btns">
+            <a class="btn" href="https://smokefreens.ca" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x2197;</span> Visit Smoke-Free Nova Scotia
+            </a>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <section id="pans" class="section">
-      <h2><span aria-hidden="true">&#x271A;</span> PANS – Community Pharmacy Primary Care Clinics</h2>
+      <h2><span class="chip rose" aria-hidden="true">&#x271A;</span> PANS &mdash; Community Pharmacy Primary Care Clinics</h2>
       <div class="note">
-        <strong>Note:</strong> Free cessation services — <em>must have a valid Nova Scotia Health Card</em>.
+        <strong>Note:</strong> Free cessation services &mdash; <em>must have a valid Nova Scotia Health Card</em>.
       </div>
       <p class="desc">Free smoking cessation services, including counselling, quit plans, and prescriptions.</p>
       <div class="resources">
         <div class="resource">
           <h3>Find a Participating Pharmacy</h3>
-          <p class="rdesc">Book online or contact the Pharmacy Association of Nova Scotia.</p>
+          <p class="rdesc">Find a participating clinic and book online, or contact the Pharmacy Association of Nova Scotia.</p>
           <div class="btns">
-            <a class="btn" href="https://pans.ns.ca/quit-or-reduce-smoking-nicotine-products" target="_blank" rel="noopener">
-              <span aria-hidden="true">&#x2197;</span> Book Online
+            <a class="btn" href="https://pans.ns.ca/CPPCC" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x1F4CD;</span> Find a Clinic &amp; Book
+            </a>
+            <a class="btn secondary" href="https://pans.ns.ca/quit-smoking-programs" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x2197;</span> About the Quit Service
             </a>
             <a class="btn secondary" href="tel:+19024229583">
               <span aria-hidden="true">&#x260E;</span> Call PANS (+1&nbsp;902-422-9583)
@@ -488,15 +606,18 @@
     </section>
 
     <section id="contact" class="section">
-      <h2><span aria-hidden="true">&#x2709;</span> Additional Contact</h2>
+      <h2><span class="chip violet" aria-hidden="true">&#x2709;</span> Additional Contact</h2>
       <p class="desc">For general health promotion inquiries.</p>
       <div class="resources">
         <div class="resource">
-          <h3>Halifax Health Promotion Services</h3>
-          <p class="rdesc">Former facilitators of base wellness programs.</p>
+          <h3>Halifax Health Promotion Services (PSP)</h3>
+          <p class="rdesc">Base wellness and health promotion programming for the CAF community in Halifax.</p>
           <div class="btns">
             <a class="btn" href="mailto:HFXHealthPromotion@forces.gc.ca">
-              <span aria-hidden="true">&#x2709;</span> Email Health Promotion Services
+              <span aria-hidden="true">&#x2709;</span> Email Health Promotion
+            </a>
+            <a class="btn secondary" href="tel:+19027224956">
+              <span aria-hidden="true">&#x260E;</span> Call +1&nbsp;902-722-4956
             </a>
           </div>
         </div>
@@ -511,7 +632,7 @@
 
     <footer>
       This page is for informational purposes only. Some services require a valid Nova Scotia Health Card.
-      <span class="updated">Content last reviewed: March 2026</span>
+      <span class="updated">Content last reviewed: June 2026 &mdash; all links verified</span>
     </footer>
 
   </main>
