@@ -8,12 +8,31 @@ A static information portal aggregating smoking and vaping cessation resources f
 
 All resource data lives in `index.html`. There are four sections, each with an `id` anchor:
 
-| Section ID    | Contains                                      |
-|---------------|-----------------------------------------------|
-| `#on-base`    | Base pharmacy / NRT program                   |
-| `#provincial` | NSHA, Smoke-Free NS, Tobacco Free NS          |
-| `#pans`       | PANS community pharmacy clinics               |
-| `#contact`    | Halifax Health Promotion Services email       |
+| Section ID    | Contains                                                        |
+|---------------|-----------------------------------------------------------------|
+| `#on-base`    | Base pharmacy / NRT program, CAF Butt Out program (CFMWS)       |
+| `#provincial` | NSHA, Tobacco Free NS, Lung Association NS & PEI, Smoke-Free NS |
+| `#pans`       | PANS community pharmacy clinics (clinic finder + quit service)  |
+| `#contact`    | Halifax Health Promotion Services (PSP) email and phone         |
+
+### Link verification log
+
+All external links were last verified in **June 2026**:
+
+| Resource                          | URL                                                                | Status |
+|-----------------------------------|--------------------------------------------------------------------|--------|
+| NSHA Stop Smoking Program         | `mha.nshealth.ca/en/stop-smoking-program`                          | ✅ Live |
+| Tobacco Free NS                   | `tobaccofree.novascotia.ca`                                        | ✅ Live |
+| Smoke-Free Nova Scotia            | `smokefreens.ca`                                                   | ✅ Live |
+| Lung Association NS & PEI         | `lungnspei.ca/help-me-quit`                                        | ✅ Live |
+| PANS clinic finder                | `pans.ns.ca/CPPCC`                                                 | ✅ Live |
+| PANS quit service                 | `pans.ns.ca/quit-smoking-programs`                                 | ✅ Live (replaced old slug that now redirects to PANS homepage) |
+| CAF Butt Out (CFMWS)              | `cfmws.ca/support-services/health-wellness/health-promotion/for-individuals/butt-out` | ✅ Live |
+| 811 Quitline / text 902-700-7700  | `tel:` / `sms:` links                                              | ✅ Confirmed via Tobacco Free NS |
+| PANS phone 902-422-9583           | `tel:` link                                                        | ✅ Confirmed via PANS contact page |
+| Health Promotion 902-722-4956     | `tel:` link                                                        | ✅ Confirmed via CFMWS Halifax |
+
+> Talk Tobacco (Indigenous-focused quit support) was evaluated but **not added** — it currently serves BC, MB, ON and SK only, not Nova Scotia.
 
 ### Changing a phone number
 
