@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Free, confidential tobacco and vaping cessation resources for HMCS Frédérick Rolette crew members and their families in Halifax." />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a2a4a" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />
   <title>HMCS Frédérick Rolette – Tobacco &amp; Vaping Cessation Resources</title>
+
+  <!-- Icons: ship's crest as favicon and home-screen icon -->
+  <link rel="icon" type="image/png" href="IMG_2434.png" />
+  <link rel="apple-touch-icon" href="IMG_2434.png" />
 
   <!-- Performance hints for Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +44,9 @@
       --chip-blue-bg:     #dbeafe;  --chip-blue-fg:   #1d4ed8;
       --chip-rose-bg:     #ffe4e6;  --chip-rose-fg:   #be123c;
       --chip-violet-bg:   #ede9fe;  --chip-violet-fg: #6d28d9;
+      --chip-gold-bg:     #fef3c7;  --chip-gold-fg:   #92600e;
+      --h2-color:         #0a2a4a;  /* navy */
+      --h3-color:         #133858;  /* navy-light */
       --radius:           18px;
       --radius-sm:        12px;
       --shadow-sm:        0 2px 8px  rgba(10,42,74,.06);
@@ -64,13 +74,13 @@
         --chip-blue-bg:   #1e3a8a;  --chip-blue-fg:   #93c5fd;
         --chip-rose-bg:   #4c1d2e;  --chip-rose-fg:   #fda4af;
         --chip-violet-bg: #312e5e;  --chip-violet-fg: #c4b5fd;
+        --chip-gold-bg:   #3a2c08;  --chip-gold-fg:   #fcd34d;
+        --h2-color:      #93c5fd;
+        --h3-color:      #bfdbfe;
         --shadow-sm:     0 2px 8px  rgba(0,0,0,.3);
         --shadow-md:     0 8px 24px rgba(0,0,0,.4);
         --shadow-lg:     0 12px 36px rgba(0,0,0,.5);
       }
-      .section h2  { color: #93c5fd; }
-      .resource h3 { color: #bfdbfe; }
-      footer        { color: #64748b; }
     }
 
     /* ── Base ── */
@@ -286,7 +296,7 @@
     .section h2 {
       margin: 0 0 6px 0;
       font-size: 1.25rem;
-      color: var(--navy);
+      color: var(--h2-color);
       font-weight: 700;
       letter-spacing: .3px;
       padding-bottom: 10px;
@@ -309,6 +319,7 @@
     .chip.blue   { background: var(--chip-blue-bg);   color: var(--chip-blue-fg); }
     .chip.rose   { background: var(--chip-rose-bg);   color: var(--chip-rose-fg); }
     .chip.violet { background: var(--chip-violet-bg); color: var(--chip-violet-fg); }
+    .chip.gold   { background: var(--chip-gold-bg);   color: var(--chip-gold-fg); }
     .desc {
       color: var(--muted);
       margin: 12px 0 14px;
@@ -338,7 +349,7 @@
       margin: 0 0 6px;
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--navy-light);
+      color: var(--h3-color);
     }
     .resource .rdesc {
       margin: 0 0 14px;
@@ -497,6 +508,7 @@
       <a class="nav-link" href="#on-base"><span aria-hidden="true">&#x2695;</span> On-Base &amp; CAF</a>
       <a class="nav-link" href="#provincial"><span aria-hidden="true">&#x2693;</span> Provincial</a>
       <a class="nav-link" href="#pans"><span aria-hidden="true">&#x271A;</span> PANS Clinics</a>
+      <a class="nav-link" href="#away"><span aria-hidden="true">&#x2694;</span> Deployed?</a>
       <a class="nav-link" href="#contact"><span aria-hidden="true">&#x2709;</span> Contact</a>
     </div>
   </nav>
@@ -517,6 +529,18 @@
           <div class="btns">
             <a class="btn" href="https://cfmws.ca/support-services/health-wellness/health-promotion/for-individuals/butt-out" target="_blank" rel="noopener">
               <span aria-hidden="true">&#x2197;</span> Visit Butt Out (CFMWS)
+            </a>
+          </div>
+        </div>
+        <div class="resource">
+          <h3>CF Member Assistance Program (CFMAP) &mdash; 24/7</h3>
+          <p class="rdesc">Quitting is stressful. CFMAP offers free, confidential, bilingual counselling for CAF members and their families &mdash; 24 hours a day, 365 days a year, anywhere in Canada or the USA.</p>
+          <div class="btns">
+            <a class="btn" href="tel:+18002687708">
+              <span aria-hidden="true">&#x260E;</span> Call +1&nbsp;800-268-7708 (24/7)
+            </a>
+            <a class="btn secondary" href="https://www.canada.ca/en/department-national-defence/programs/member-assistance.html" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x2197;</span> About CFMAP
             </a>
           </div>
         </div>
@@ -584,6 +608,7 @@
       <h2><span class="chip rose" aria-hidden="true">&#x271A;</span> PANS &mdash; Community Pharmacy Primary Care Clinics</h2>
       <div class="note">
         <strong>Note:</strong> Free cessation services &mdash; <em>must have a valid Nova Scotia Health Card</em>.
+        <br /><strong>Regular Force members:</strong> you are covered by CAF Health Services instead of a provincial health card, so start with the base clinic pharmacy or Butt Out (above). PANS clinics are a great free option for your <em>spouse, family members, Reservists, and DND civilian colleagues</em> who hold an NS Health Card.
       </div>
       <p class="desc">Free smoking cessation services, including counselling, quit plans, and prescriptions.</p>
       <div class="resources">
@@ -591,7 +616,7 @@
           <h3>Find a Participating Pharmacy</h3>
           <p class="rdesc">Find a participating clinic and book online, or contact the Pharmacy Association of Nova Scotia.</p>
           <div class="btns">
-            <a class="btn" href="https://pans.ns.ca/CPPCC" target="_blank" rel="noopener">
+            <a class="btn" href="https://pans.ns.ca/cppcc" target="_blank" rel="noopener">
               <span aria-hidden="true">&#x1F4CD;</span> Find a Clinic &amp; Book
             </a>
             <a class="btn secondary" href="https://pans.ns.ca/quit-smoking-programs" target="_blank" rel="noopener">
@@ -601,6 +626,29 @@
               <span aria-hidden="true">&#x260E;</span> Call PANS (+1&nbsp;902-422-9583)
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="away" class="section">
+      <h2><span class="chip gold" aria-hidden="true">&#x2694;</span> Deployed, Sailing, or Posted Outside NS?</h2>
+      <p class="desc">Cravings don't stay in Halifax. These supports work anywhere in Canada &mdash; and quit apps keep working at sea, even without a signal.</p>
+      <div class="resources multi">
+        <div class="resource">
+          <h3>Pan-Canadian Quitline</h3>
+          <p class="rdesc">One free number connects you to the quit service of whichever province or territory you're in &mdash; counselling, quit plans, and advice on patches, gum, and medications.</p>
+          <div class="btns">
+            <a class="btn" href="tel:+18663663667">
+              <span aria-hidden="true">&#x260E;</span> Call +1&nbsp;866-366-3667
+            </a>
+            <a class="btn secondary" href="https://www.canada.ca/en/health-canada/campaigns/quit-smoking.html" target="_blank" rel="noopener">
+              <span aria-hidden="true">&#x2197;</span> Health Canada: Quit Smoking
+            </a>
+          </div>
+        </div>
+        <div class="resource">
+          <h3>Before You Sail</h3>
+          <p class="rdesc">Stock up on nicotine replacement therapy at the base clinic pharmacy before departure, sign up for Butt Out's motivational emails, and download a quit-tracking app while you still have Wi-Fi &mdash; most work fully offline once installed.</p>
         </div>
       </div>
     </section>
@@ -626,13 +674,14 @@
 
     <div class="fallback" role="note">
       <strong>&#x26A0; Link not working?</strong> You can always reach a quit counsellor by calling
-      <strong><a href="tel:811" style="color:inherit;">811</a></strong> (Quitline, free anywhere in Nova Scotia)
-      or visiting your nearest participating pharmacy.
+      <strong><a href="tel:811" style="color:inherit;">811</a></strong> (Quitline, free anywhere in Nova Scotia),
+      <strong><a href="tel:+18663663667" style="color:inherit;">1-866-366-3667</a></strong> (free anywhere in Canada),
+      or by visiting your nearest participating pharmacy.
     </div>
 
     <footer>
       This page is for informational purposes only. Some services require a valid Nova Scotia Health Card.
-      <span class="updated">Content last reviewed: June 2026 &mdash; all links verified</span>
+      <span class="updated">Content last reviewed: July 2026 &mdash; all links and phone numbers verified</span>
     </footer>
 
   </main>
